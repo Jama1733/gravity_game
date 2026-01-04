@@ -2,7 +2,7 @@ import pygame
 
 class Body(pygame.sprite.Sprite):
 
-    def __init__(self, *groups, position : tuple, image : str, size : tuple, velocity = pygame.math.Vector2(0,0), mass = 30):
+    def __init__(self, *groups, position : tuple, image : str, size : tuple, velocity = pygame.math.Vector2(0,0), mass = 120):
         super().__init__(*groups)
         self.position = position
         self.x = position[0]
