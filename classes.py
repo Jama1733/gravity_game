@@ -10,6 +10,7 @@ class Body(pygame.sprite.Sprite):
         self.size = size
         self.image = pygame.image.load(image).convert_alpha()
         self.image = pygame.transform.scale(self.image, self.size)
+        self.image_file = self.image
         self.rect = self.image.get_rect(center=position)
         self.mass = mass
         self.velocity = velocity

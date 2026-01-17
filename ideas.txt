@@ -1,0 +1,10 @@
+
+Finished
+    - zoom and translation
+
+Working On
+- elastic collisions using grid
+
+Future
+- energy conservation for gravity
+- quadtree for gravity and collisions

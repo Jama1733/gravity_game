@@ -18,7 +18,9 @@ class Game():
     debug_panel = []
 
     scale = 1.0
-    scale_factor = 1.2
+    max_scale = 4.0
+    min_scale = .25
+    scale_factor = 1.15
     translation = (0,0)
     dragging = False
 
@@ -72,6 +74,7 @@ class Game():
         y *= self.scale
         x = new_center[0] + x
         y = new_center[1] + y
+        sprite.image = pygame.transform.scale(sprite.image_file, tuple(map(lambda s: s*self.scale, sprite.size)))
         sprite.rect = sprite.image.get_rect(center=(x,y))
 
     def handle_events(self):
@@ -81,9 +84,9 @@ class Game():
                 self.running = False
             if event.type == pygame.MOUSEWHEEL:
                 roll = event.y
-                if roll > 0:
+                if roll > 0 and self.scale < self.max_scale:
                     self.scale *= self.scale_factor
-                if roll < 0:
+                if roll < 0 and self.scale > self.min_scale:
                     self.scale /= self.scale_factor
             if event.type == pygame.MOUSEBUTTONDOWN:
                 self.dragging = True
@@ -123,7 +126,7 @@ class Game():
         self.screen.fill(self.background_color)
 
         # debug panel
-        self.debug()
+        # self.debug()
 
         for sprite in self.sprites_all:
             self.adjust_body(sprite)
