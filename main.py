@@ -26,8 +26,8 @@ class Game():
 
         monitor = get_monitors()[0]
         self.screen_width = monitor.width
-        self.screen_height = monitor.height
-        self.center = (self.screen_width//2, (self.screen_height-80)//2)
+        self.screen_height = monitor.height-80
+        self.center = (self.screen_width//2, self.screen_height//2)
         self.screen = pygame.display.set_mode((self.center[0]*2, self.center[1]*2))
         self.clock = pygame.time.Clock()
         self.FPS = 60
@@ -35,15 +35,16 @@ class Game():
         self.background_color = black
         self.running = True
 
+        self.grid_width = 20
+        self.grid_height = int(self.grid_width*self.screen_height/self.screen_width)
+        self.position_grid = [[pygame.sprite.Group for i in range(self.grid_width)] for j in range(self.grid_height)]
+
         self.make_bodies()
 
     def run(self):
         while self.running:
 
-            events = pygame.event.get()
-            for event in events:
-                if event.type == pygame.QUIT:
-                    self.running = False
+            self.handle_events()
 
             self.do_physics()
 
@@ -52,9 +53,15 @@ class Game():
             self.clock.tick(self.FPS)
 
     def make_bodies(self):
-        planet = Body(self.sprites_gravitating, position=self.center, image=r'images\planet_1.png', size=(self.planet_size, self.planet_size))
-        spaceship = Body(self.sprites_gravitated, position= (self.center[0], self.center[1] - self.planet_size - self.starting_distance), image=r'images\rocket_ship.png', size=(self.ship_size, self.ship_size), velocity=pygame.math.Vector2(140,0))
+            planet = Body(self.sprites_gravitating, position=self.center, image=r'images\planet_1.png', size=(self.planet_size, self.planet_size))
+            spaceship = Body(self.sprites_gravitated, position= (self.center[0], self.center[1] - self.planet_size - self.starting_distance), image=r'images\rocket_ship.png', size=(self.ship_size, self.ship_size), velocity=pygame.math.Vector2(170,0))
 
+    def handle_events(self):
+        events = pygame.event.get()
+        for event in events:
+            if event.type == pygame.QUIT:
+                self.running = False
+    
     def do_physics(self):
         for attractor in self.sprites_gravitating:
             for attracted in self.sprites_gravitated:
@@ -70,16 +77,19 @@ class Game():
                 self.debug_panel.append(f"attracted velocity y: {attracted.velocity.y}")
                 self.debug_panel.append(f"attracted position: {attracted.position.x}")
 
-    def draw(self):
-        self.screen.fill(self.background_color)
-
-        # debug panel
+    def debug(self):
         vertical_offest = 0
         for display in self.debug_panel:
             text = self.font.render(display, True, "white")
             pygame.Surface.blit(self.screen, text, (0, vertical_offest))
             vertical_offest += self.font_size
         self.debug_panel = []
+
+    def draw(self):
+        self.screen.fill(self.background_color)
+
+        # debug panel
+        self.debug()
 
         self.sprites_gravitated.draw(self.screen)
         self.sprites_gravitating.draw(self.screen)

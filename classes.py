@@ -17,5 +17,15 @@ class Body(pygame.sprite.Sprite):
     def set_position(self, pos : tuple):
         self.position = pos
         self.x = pos[0]
-        self.y - pos[1]
+        self.y = pos[1]
         self.rect = self.image.get_rect(center=pos)
+        
+    def set_x(self, x : int):
+        self.x = x
+        self.position = (self.x, self.y)
+        self.rect = self.image.get_rect(center=self.position)
+
+    def set_y(self, y : int):
+        self.y = y
+        self.position = (self.x, self.y)
+        self.rect = self.image.get_rect(center=self.position)
